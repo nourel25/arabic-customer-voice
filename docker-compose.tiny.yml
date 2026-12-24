@@ -1,0 +1,10 @@
+# Runs the whole system with a tiny random model, for people who do not have the weights.
+# Its answers mean nothing; everything else is real.
+services:
+  api:
+    image: acv-api:tiny
+    build:
+      args:
+        IMAGE_VERSION: dev
+        MODEL_VERSION: tiny
+        MODEL_DIR: models/tiny

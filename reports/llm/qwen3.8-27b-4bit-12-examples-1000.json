@@ -1,0 +1,43 @@
+{
+  "model": "unsloth/Qwen3.8-27B-unsloth-bnb-4bit",
+  "split": "validation",
+  "data_version": "asad-601e9682750f",
+  "params": {
+    "revision": "8aa5f05d26b7205477066e1449e0af13f762a299",
+    "prompt": "12-examples",
+    "enable_thinking": false
+  },
+  "macro_f1": 0.6075740968263018,
+  "accuracy": 0.632,
+  "f1_per_class": {
+    "negative": 0.5430711610486891,
+    "neutral": 0.6920222634508348,
+    "positive": 0.5876288659793815
+  },
+  "confusion_matrix": [
+    [
+      145,
+      6,
+      6
+    ],
+    [
+      202,
+      373,
+      110
+    ],
+    [
+      30,
+      14,
+      114
+    ]
+  ],
+  "n": 1000,
+  "macro_f1_95ci": [
+    0.5769327292722208,
+    0.639842925282924
+  ],
+  "messages_per_second": 4.26744174599258,
+  "gpus": 2,
+  "usd_per_1000": 0.052073873634222216,
+  "answered_with_a_label": 0.999153501784839
+}

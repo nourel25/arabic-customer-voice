@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Actions are pinned to a commit, because a tag can be moved to other code.
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --frozen --only-group lint ruff format --check .
+      - run: uv run --frozen --only-group lint ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen --all-extras
+      - run: uv run --frozen --all-extras pytest -q
+
+  alerts:
+    # Runs the alert rules on made-up traffic, with the Prometheus version from docker-compose.yml.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker compose run --rm --no-deps --volume ./monitoring:/m:ro --workdir /m --entrypoint promtool prometheus test rules alerts_test.yml
+
+  quality-gate:
+    # Fails when the served model is below the agreed floors. See src/acv/gate.py.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --frozen python -m acv.gate
+
+  image:
+    # The real weights are not in the repository, so this uses a tiny random model.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen --all-extras
+      - run: uv run --frozen --all-extras python tests/tiny_model.py models/tiny
+      - run: docker build --build-arg MODEL_DIR=models/tiny --build-arg MODEL_VERSION=tiny -t acv-api:tiny .
+      - run: uv run --frozen --all-extras python scripts/try_image.py acv-api:tiny

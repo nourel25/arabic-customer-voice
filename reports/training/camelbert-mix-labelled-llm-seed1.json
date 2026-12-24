@@ -1,0 +1,91 @@
+{
+  "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+  "split": "validation",
+  "data_version": "labelled-llm-ce298de883ee",
+  "params": {
+    "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "revision": "9be352797bdf28a9ae21e2ae582aaaca7abdb22d",
+    "learning_rate": 2e-05,
+    "epochs": 4,
+    "batch_size": 32,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "seed": 1
+  },
+  "macro_f1": 0.7831165245535919,
+  "accuracy": 0.8304856978306777,
+  "f1_per_class": {
+    "negative": 0.6723259762308998,
+    "neutral": 0.8788797459217554,
+    "positive": 0.7981438515081206
+  },
+  "confusion_matrix": [
+    [
+      594,
+      221,
+      18
+    ],
+    [
+      314,
+      3044,
+      190
+    ],
+    [
+      26,
+      114,
+      688
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.7699521984118388,
+    0.7952231175209589
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5444243953560309,
+      "macro_f1": 0.7748332534397414,
+      "f1_per_class": {
+        "negative": 0.638700947225981,
+        "neutral": 0.8874845445802995,
+        "positive": 0.798314268512944
+      },
+      "seconds": 206.7
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.34441023937125415,
+      "macro_f1": 0.7831165245535919,
+      "f1_per_class": {
+        "negative": 0.6723259762308998,
+        "neutral": 0.8788797459217554,
+        "positive": 0.7981438515081206
+      },
+      "seconds": 207.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.20450154914800364,
+      "macro_f1": 0.7743230751315583,
+      "f1_per_class": {
+        "negative": 0.6584507042253521,
+        "neutral": 0.8763240767248783,
+        "positive": 0.7881944444444444
+      },
+      "seconds": 206.7
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11486728742825705,
+      "macro_f1": 0.7772440947802973,
+      "f1_per_class": {
+        "negative": 0.6678121420389461,
+        "neutral": 0.8774953324716358,
+        "positive": 0.7864248098303102
+      },
+      "seconds": 206.6
+    }
+  ],
+  "device": "Tesla T4"
+}

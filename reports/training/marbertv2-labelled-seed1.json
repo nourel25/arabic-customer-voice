@@ -1,0 +1,91 @@
+{
+  "model": "UBC-NLP/MARBERTv2",
+  "split": "validation",
+  "data_version": "labelled-82b68a377cf1",
+  "params": {
+    "model": "UBC-NLP/MARBERTv2",
+    "revision": "fe88db9db8ccdb0c4e1627495f405c44a5f89066",
+    "learning_rate": 5e-05,
+    "epochs": 4,
+    "batch_size": 32,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "seed": 1
+  },
+  "macro_f1": 0.7938892827697922,
+  "accuracy": 0.8425801497408332,
+  "f1_per_class": {
+    "negative": 0.6948571428571428,
+    "neutral": 0.8906361686919227,
+    "positive": 0.7961745367603108
+  },
+  "confusion_matrix": [
+    [
+      608,
+      205,
+      20
+    ],
+    [
+      274,
+      3115,
+      159
+    ],
+    [
+      35,
+      127,
+      666
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.7812920416182326,
+    0.8066947941823946
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5162009842663955,
+      "macro_f1": 0.7707327620779912,
+      "f1_per_class": {
+        "negative": 0.6663249615581753,
+        "neutral": 0.8622088655146506,
+        "positive": 0.7836644591611479
+      },
+      "seconds": 221.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.28830594315269187,
+      "macro_f1": 0.7938892827697922,
+      "f1_per_class": {
+        "negative": 0.6948571428571428,
+        "neutral": 0.8906361686919227,
+        "positive": 0.7961745367603108
+      },
+      "seconds": 220.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1239484012309898,
+      "macro_f1": 0.7794231741283149,
+      "f1_per_class": {
+        "negative": 0.6766288105200239,
+        "neutral": 0.8828493777714204,
+        "positive": 0.7787913340935005
+      },
+      "seconds": 220.8
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.04865813730272134,
+      "macro_f1": 0.7758620924019167,
+      "f1_per_class": {
+        "negative": 0.6727169597277368,
+        "neutral": 0.8765217391304347,
+        "positive": 0.7783475783475784
+      },
+      "seconds": 220.6
+    }
+  ],
+  "device": "Tesla T4"
+}

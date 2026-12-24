@@ -1,0 +1,19 @@
+{
+  "id": "noeldin25/acv-final-evaluation",
+  "title": "acv-final-evaluation",
+  "code_file": "final.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "noeldin25/acv-train-sentiment",
+    "noeldin25/acv-train-customers"
+  ],
+  "model_sources": []
+}

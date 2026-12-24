@@ -1,0 +1,6 @@
+# Send only what the image needs: the models folder alone is gigabytes.
+*
+!docker/requirements.txt
+!src/acv/*.py
+!models/serving
+!models/tiny

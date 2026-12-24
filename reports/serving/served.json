@@ -1,0 +1,5 @@
+{
+  "version": "camelbert-mix-v2",
+  "run": "camelbert-mix-labelled-llm-seed0",
+  "rule": "most likely"
+}

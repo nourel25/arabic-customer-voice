@@ -1,0 +1,35 @@
+{
+  "model": "majority",
+  "split": "validation",
+  "data_version": "asad-601e9682750f",
+  "params": {},
+  "macro_f1": 0.2701077233451334,
+  "accuracy": 0.6811288155116145,
+  "f1_per_class": {
+    "negative": 0.0,
+    "neutral": 0.8103231700354002,
+    "positive": 0.0
+  },
+  "confusion_matrix": [
+    [
+      0,
+      833,
+      0
+    ],
+    [
+      0,
+      3548,
+      0
+    ],
+    [
+      0,
+      828,
+      0
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.2670950803040962,
+    0.273207946219503
+  ]
+}

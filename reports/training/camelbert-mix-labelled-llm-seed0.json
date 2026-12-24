@@ -1,0 +1,91 @@
+{
+  "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+  "split": "validation",
+  "data_version": "labelled-llm-ce298de883ee",
+  "params": {
+    "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "revision": "9be352797bdf28a9ae21e2ae582aaaca7abdb22d",
+    "learning_rate": 2e-05,
+    "epochs": 4,
+    "batch_size": 32,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "seed": 0
+  },
+  "macro_f1": 0.7860652485097495,
+  "accuracy": 0.8295258206949511,
+  "f1_per_class": {
+    "negative": 0.6677002583979328,
+    "neutral": 0.8792102206736353,
+    "positive": 0.8112852664576803
+  },
+  "confusion_matrix": [
+    [
+      646,
+      176,
+      11
+    ],
+    [
+      411,
+      3028,
+      109
+    ],
+    [
+      45,
+      136,
+      647
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.7726650427591569,
+    0.7986577209943541
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5400855562900461,
+      "macro_f1": 0.7860652485097495,
+      "f1_per_class": {
+        "negative": 0.6677002583979328,
+        "neutral": 0.8792102206736353,
+        "positive": 0.8112852664576803
+      },
+      "seconds": 207.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3453824599349371,
+      "macro_f1": 0.7798995525205724,
+      "f1_per_class": {
+        "negative": 0.6499057196731616,
+        "neutral": 0.8865427927927928,
+        "positive": 0.8032501450957632
+      },
+      "seconds": 207.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2072433057587997,
+      "macro_f1": 0.7790687496516077,
+      "f1_per_class": {
+        "negative": 0.6654611211573237,
+        "neutral": 0.8824865171728641,
+        "positive": 0.7892586106246351
+      },
+      "seconds": 206.6
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11914339860587822,
+      "macro_f1": 0.7716971586108289,
+      "f1_per_class": {
+        "negative": 0.6589192330040674,
+        "neutral": 0.8768458781362007,
+        "positive": 0.7793263646922184
+      },
+      "seconds": 206.6
+    }
+  ],
+  "device": "Tesla T4"
+}

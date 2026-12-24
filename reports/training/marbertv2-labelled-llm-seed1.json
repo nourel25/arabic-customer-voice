@@ -1,0 +1,91 @@
+{
+  "model": "UBC-NLP/MARBERTv2",
+  "split": "validation",
+  "data_version": "labelled-llm-ce298de883ee",
+  "params": {
+    "model": "UBC-NLP/MARBERTv2",
+    "revision": "fe88db9db8ccdb0c4e1627495f405c44a5f89066",
+    "learning_rate": 5e-05,
+    "epochs": 4,
+    "batch_size": 32,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "seed": 1
+  },
+  "macro_f1": 0.793403473980708,
+  "accuracy": 0.8404684200422345,
+  "f1_per_class": {
+    "negative": 0.6883933676386507,
+    "neutral": 0.8873279816513762,
+    "positive": 0.8044890726520969
+  },
+  "confusion_matrix": [
+    [
+      602,
+      208,
+      23
+    ],
+    [
+      292,
+      3095,
+      161
+    ],
+    [
+      22,
+      125,
+      681
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.780995766786363,
+    0.8057838883054301
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5161396828598037,
+      "macro_f1": 0.7851563563891223,
+      "f1_per_class": {
+        "negative": 0.6639784946236559,
+        "neutral": 0.8940818584070797,
+        "positive": 0.7974087161366313
+      },
+      "seconds": 236.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2906031819075246,
+      "macro_f1": 0.793403473980708,
+      "f1_per_class": {
+        "negative": 0.6883933676386507,
+        "neutral": 0.8873279816513762,
+        "positive": 0.8044890726520969
+      },
+      "seconds": 236.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.12618591799908827,
+      "macro_f1": 0.778584676177161,
+      "f1_per_class": {
+        "negative": 0.6712401055408971,
+        "neutral": 0.8710104427121635,
+        "positive": 0.7935034802784223
+      },
+      "seconds": 236.7
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0494643793869546,
+      "macro_f1": 0.7776678924881587,
+      "f1_per_class": {
+        "negative": 0.6723549488054608,
+        "neutral": 0.8772385904101675,
+        "positive": 0.783410138248848
+      },
+      "seconds": 236.5
+    }
+  ],
+  "device": "Tesla T4"
+}

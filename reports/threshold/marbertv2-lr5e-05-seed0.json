@@ -1,0 +1,40 @@
+{
+  "model": "marbertv2-lr5e-05-seed0",
+  "split": "validation",
+  "data_version": "asad-601e9682750f",
+  "params": {
+    "negative_threshold": 0.12764539253711701,
+    "complaints_to_catch": 0.8
+  },
+  "macro_f1": 0.7989664962550038,
+  "accuracy": 0.836628911499328,
+  "f1_per_class": {
+    "negative": 0.6872746007212777,
+    "neutral": 0.8814258359110325,
+    "positive": 0.8281990521327014
+  },
+  "confusion_matrix": [
+    [
+      667,
+      152,
+      14
+    ],
+    [
+      409,
+      2992,
+      147
+    ],
+    [
+      32,
+      97,
+      699
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.7862307577919436,
+    0.8100049976346824
+  ],
+  "negative_recall": 0.8007202881152461,
+  "negative_precision": 0.601985559566787
+}

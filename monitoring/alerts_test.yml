@@ -1,0 +1,85 @@
+# Run with: promtool test rules alerts_test.yml
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+
+tests:
+  - name: normal traffic raises nothing
+    interval: 15s
+    input_series:
+      - {series: 'up{job="api"}', values: "1x60"}
+      - {series: 'acv_requests_total{path="/predict",status="200"}', values: "0+30x60"}
+      - {series: 'acv_requests_total{path="/predict",status="422"}', values: "0+10x60"}
+      - {series: 'acv_confidence_bucket{le="0.6"}', values: "0+4x60"}
+      - {series: 'acv_confidence_count', values: "0+30x60"}
+      - {series: 'acv_pieces_per_word_bucket{le="2.0"}', values: "0+29x60"}
+      - {series: 'acv_pieces_per_word_count', values: "0+30x60"}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: ApiFailing, exp_alerts: []}
+      - {eval_time: 10m, alertname: MessagesChanged, exp_alerts: []}
+
+  - name: the api stops
+    interval: 15s
+    input_series:
+      - {series: 'up{job="api"}', values: "1x10 0x20"}
+    alert_rule_test:
+      - {eval_time: 2m, alertname: ApiFailing, exp_alerts: []}
+      - eval_time: 5m
+        alertname: ApiFailing
+        exp_alerts:
+          - exp_labels: {severity: critical, job: api}
+            exp_annotations:
+              summary: The API is down or returns server errors
+              action: Read `docker compose logs api`. If a new model was deployed, roll it back.
+
+  - name: one answer in ten is a server error
+    interval: 15s
+    input_series:
+      - {series: 'up{job="api"}', values: "1x60"}
+      - {series: 'acv_requests_total{path="/predict",status="200"}', values: "0+27x60"}
+      - {series: 'acv_requests_total{path="/predict",status="503"}', values: "0+3x60"}
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: ApiFailing
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: The API is down or returns server errors
+              action: Read `docker compose logs api`. If a new model was deployed, roll it back.
+
+  - name: the model is unsure about four messages in ten
+    interval: 15s
+    input_series:
+      - {series: 'acv_confidence_bucket{le="0.6"}', values: "0+12x60"}
+      - {series: 'acv_confidence_count', values: "0+30x60"}
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: MessagesChanged
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: The messages no longer look like the ones the model learned from
+              action: Run the drift report, then label the messages in the review file.
+
+  - name: the model is sure, but two messages in ten are in unknown writing
+    interval: 15s
+    input_series:
+      - {series: 'acv_confidence_bucket{le="0.6"}', values: "0+2x60"}
+      - {series: 'acv_confidence_count', values: "0+30x60"}
+      - {series: 'acv_pieces_per_word_bucket{le="2.0"}', values: "0+24x60"}
+      - {series: 'acv_pieces_per_word_count', values: "0+30x60"}
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: MessagesChanged
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: The messages no longer look like the ones the model learned from
+              action: Run the drift report, then label the messages in the review file.
+
+  - name: a handful of unsure messages is not enough to wake anyone
+    interval: 15s
+    input_series:
+      - {series: 'acv_confidence_bucket{le="0.6"}', values: "0+1x60"}
+      - {series: 'acv_confidence_count', values: "0+2x60"}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: MessagesChanged, exp_alerts: []}

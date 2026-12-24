@@ -1,0 +1,75 @@
+{
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "threads": 4,
+  "results": [
+    {
+      "model": "PyTorch",
+      "megabytes": 436.358132,
+      "alone_ms_p50": 28.333699985523708,
+      "alone_ms_p95": 37.02523499378003,
+      "batch_messages_per_second": 44.96770329612644,
+      "customer_tuning": {
+        "macro_f1": 0.8417884966557533,
+        "negative_recall": 0.8947368421052632,
+        "negative_precision": 0.9107142857142857,
+        "n": 97,
+        "changed_answers": 0,
+        "largest_probability_gap": 0.0
+      },
+      "asad_validation": {
+        "macro_f1": 0.8020793038824703,
+        "negative_recall": 0.768,
+        "negative_precision": 0.6134185303514377,
+        "n": 1500,
+        "changed_answers": 0,
+        "largest_probability_gap": 0.0
+      }
+    },
+    {
+      "model": "ONNX 32-bit",
+      "megabytes": 438.017364,
+      "alone_ms_p50": 23.43950000067707,
+      "alone_ms_p95": 28.962949993729126,
+      "batch_messages_per_second": 41.97995960686102,
+      "customer_tuning": {
+        "macro_f1": 0.8417884966557533,
+        "negative_recall": 0.8947368421052632,
+        "negative_precision": 0.9107142857142857,
+        "n": 97,
+        "changed_answers": 0,
+        "largest_probability_gap": 1.6093254089355469e-06
+      },
+      "asad_validation": {
+        "macro_f1": 0.8020793038824703,
+        "negative_recall": 0.768,
+        "negative_precision": 0.6134185303514377,
+        "n": 1500,
+        "changed_answers": 0,
+        "largest_probability_gap": 1.4603137969970703e-06
+      }
+    },
+    {
+      "model": "ONNX 8-bit",
+      "megabytes": 111.394733,
+      "alone_ms_p50": 9.524799999780953,
+      "alone_ms_p95": 12.349130016809795,
+      "batch_messages_per_second": 89.1364213914548,
+      "customer_tuning": {
+        "macro_f1": 0.8118605655083099,
+        "negative_recall": 0.8947368421052632,
+        "negative_precision": 0.9107142857142857,
+        "n": 97,
+        "changed_answers": 2,
+        "largest_probability_gap": 0.30435317754745483
+      },
+      "asad_validation": {
+        "macro_f1": 0.7948918148235196,
+        "negative_recall": 0.74,
+        "negative_precision": 0.6146179401993356,
+        "n": 1500,
+        "changed_answers": 35,
+        "largest_probability_gap": 0.23788094520568848
+      }
+    }
+  ]
+}

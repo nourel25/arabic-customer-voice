@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-customer-voice"
+version = "0.1.0"
+description = "Arabic customer message classifier with a full local MLOps loop"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+# Only this group goes into the API image.
+serve = [
+    "fastapi>=0.115",
+    "onnxruntime>=1.20",
+    "prometheus-client>=0.20",
+    "tokenizers>=0.21,<1",  # the same major version as in training
+    "uvicorn>=0.30",
+]
+train = [
+    "joblib>=1.4",
+    "onnx>=1.17",
+    "onnxscript>=0.3",
+    "openpyxl>=3.1",
+    "pandas>=2.2,<4",
+    "pyarrow>=16",
+    "scikit-learn>=1.5,<2",
+    "torch>=2.6",
+    "transformers>=4.44,<6",
+]
+tracking = ["mlflow>=3,<4"]
+dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.6"]
+
+[dependency-groups]
+lint = ["ruff>=0.6"]
+
+# Training runs on Kaggle. Here the processor is enough, and this build is far smaller.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+exclude = ["*.ipynb"]  # written by scripts/build_notebook.py

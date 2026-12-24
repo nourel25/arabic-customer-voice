@@ -1,0 +1,40 @@
+{
+  "model": "camelbert-mix-lr2e-05-seed2",
+  "split": "validation",
+  "data_version": "asad-601e9682750f",
+  "params": {
+    "negative_threshold": 0.2800773905217648,
+    "complaints_to_catch": 0.8
+  },
+  "macro_f1": 0.7870662011844195,
+  "accuracy": 0.8258782875791899,
+  "f1_per_class": {
+    "negative": 0.6823529411764706,
+    "neutral": 0.8722805978984757,
+    "positive": 0.8065650644783119
+  },
+  "confusion_matrix": [
+    [
+      667,
+      153,
+      13
+    ],
+    [
+      424,
+      2947,
+      177
+    ],
+    [
+      31,
+      109,
+      688
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.7742410233505825,
+    0.7985691677001361
+  ],
+  "negative_recall": 0.8007202881152461,
+  "negative_precision": 0.5944741532976827
+}

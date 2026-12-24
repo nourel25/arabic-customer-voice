@@ -1,0 +1,33 @@
+{
+  "version": "customers-4fa92db4431f",
+  "tweets_version": "tweets-366fa4a5efbb",
+  "source_sha256": {
+    "https://raw.githubusercontent.com/iwan-rg/Saudi-Bank-Sentiment-Dataset/32e7f6e12a81d1a4a0de613a35f9147ba75df19c/data_Saudi_banks.xlsx": "5e8b78af022ba95e1d1dbc3401fc877d4b393253f07719b6b57c4334aff837c8",
+    "https://www.kaggle.com/api/v1/datasets/download/alhanouf6051/aracust?datasetVersionNumber=1": "9307827b8f739bf881bf979a4b46ff2c3d9be140fbc4ffae3d12d5f12e61184a"
+  },
+  "rows": 12919,
+  "tweets_for_llm": 4000,
+  "cleaning": {
+    "input_rows": 52737,
+    "dropped_company_reply": 50,
+    "dropped_unusable": 6547,
+    "dropped_conflicting_labels": 1037,
+    "dropped_duplicate": 9227,
+    "dropped_near_evaluation": 152,
+    "dropped_over_limit": 22805
+  },
+  "labels_per_source": {
+    "aracust": {
+      "negative": 3000,
+      "positive": 919
+    },
+    "banks": {
+      "negative": 3000,
+      "positive": 0
+    },
+    "reviews": {
+      "negative": 3000,
+      "positive": 3000
+    }
+  }
+}

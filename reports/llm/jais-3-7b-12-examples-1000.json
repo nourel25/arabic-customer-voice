@@ -1,0 +1,44 @@
+{
+  "model": "inception42/Jais-3-7B",
+  "split": "validation",
+  "data_version": "asad-601e9682750f",
+  "params": {
+    "revision": "8dcd83ac9a089addab16c2b29f4ed3f57ed6a558",
+    "prompt": "12-examples",
+    "reasoning_effort": "low",
+    "answer_prefix": "</ifm|think_faster>"
+  },
+  "macro_f1": 0.625448779441348,
+  "accuracy": 0.659,
+  "f1_per_class": {
+    "negative": 0.5833333333333334,
+    "neutral": 0.7208480565371025,
+    "positive": 0.5721649484536082
+  },
+  "confusion_matrix": [
+    [
+      140,
+      14,
+      3
+    ],
+    [
+      161,
+      408,
+      116
+    ],
+    [
+      22,
+      25,
+      111
+    ]
+  ],
+  "n": 1000,
+  "macro_f1_95ci": [
+    0.5951892861452981,
+    0.6554141294658604
+  ],
+  "messages_per_second": 24.598629340601015,
+  "gpus": 2,
+  "usd_per_1000": 0.009033927018666671,
+  "answered_with_a_label": 0.9915687637902975
+}

@@ -1,0 +1,2010 @@
+{
+  "data_version": "asad-601e9682750f",
+  "served_model": {
+    "version": "camelbert-mix-v2",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "negative_threshold": null,
+    "max_length": 64,
+    "pad_id": 0,
+    "pad_token": "[PAD]",
+    "weights": "32-bit"
+  },
+  "headlines": [
+    {
+      "dataset": "customers",
+      "first": {
+        "model": "served",
+        "rule": "most likely",
+        "macro_f1": 0.8063906383736782,
+        "accuracy": 0.8082191780821918,
+        "f1_per_class": {
+          "negative": 0.8360128617363344,
+          "neutral": 0.6962025316455697,
+          "positive": 0.8869565217391304
+        },
+        "confusion_matrix": [
+          [
+            130,
+            25,
+            4
+          ],
+          [
+            18,
+            55,
+            3
+          ],
+          [
+            4,
+            2,
+            51
+          ]
+        ],
+        "n": 292,
+        "macro_f1_95ci": [
+          0.7573566437208187,
+          0.8507369129622125
+        ],
+        "negative_recall": 0.8176100628930818,
+        "negative_precision": 0.8552631578947368
+      },
+      "other": {
+        "model": "camelbert-mix-v1",
+        "rule": "80% of complaints",
+        "negative_threshold": 0.013181096502313562,
+        "macro_f1": 0.7383621283714703,
+        "accuracy": 0.7294520547945206,
+        "f1_per_class": {
+          "negative": 0.7544483985765125,
+          "neutral": 0.6567164179104478,
+          "positive": 0.803921568627451
+        },
+        "confusion_matrix": [
+          [
+            106,
+            51,
+            2
+          ],
+          [
+            8,
+            66,
+            2
+          ],
+          [
+            8,
+            8,
+            41
+          ]
+        ],
+        "n": 292,
+        "macro_f1_95ci": [
+          0.682550077233902,
+          0.7879443839230929
+        ],
+        "negative_recall": 0.6666666666666666,
+        "negative_precision": 0.8688524590163934
+      },
+      "first_minus_other": 0.06802851000220789,
+      "first_minus_other_95ci": [
+        0.016039236319914933,
+        0.12227990514395277
+      ]
+    },
+    {
+      "dataset": "test",
+      "first": {
+        "model": "served",
+        "rule": "most likely",
+        "macro_f1": 0.7679303562594538,
+        "accuracy": 0.8188349514563107,
+        "f1_per_class": {
+          "negative": 0.6581605528973951,
+          "neutral": 0.8727536231884058,
+          "positive": 0.7728768926925609
+        },
+        "confusion_matrix": [
+          [
+            619,
+            176,
+            11
+          ],
+          [
+            412,
+            3011,
+            120
+          ],
+          [
+            44,
+            170,
+            587
+          ]
+        ],
+        "n": 5150,
+        "macro_f1_95ci": [
+          0.7540640228337978,
+          0.7817693951444951
+        ],
+        "negative_recall": 0.7679900744416873,
+        "negative_precision": 0.575813953488372
+      },
+      "other": {
+        "model": "marbertv2-v1",
+        "rule": "most likely",
+        "macro_f1": 0.7933953645882906,
+        "accuracy": 0.8510679611650486,
+        "f1_per_class": {
+          "negative": 0.6903962390866353,
+          "neutral": 0.8978681900515536,
+          "positive": 0.791921664626683
+        },
+        "confusion_matrix": [
+          [
+            514,
+            273,
+            19
+          ],
+          [
+            154,
+            3222,
+            167
+          ],
+          [
+            15,
+            139,
+            647
+          ]
+        ],
+        "n": 5150,
+        "macro_f1_95ci": [
+          0.7793577240726574,
+          0.8059077867632775
+        ],
+        "negative_recall": 0.6377171215880894,
+        "negative_precision": 0.7525622254758418
+      },
+      "first_minus_other": -0.025465008328836802,
+      "first_minus_other_95ci": [
+        -0.03756412450836913,
+        -0.012499071857383321
+      ]
+    }
+  ],
+  "speed": {
+    "camelbert-mix-v2": {
+      "messages_per_second": 592.9432041691996,
+      "gpus": 1,
+      "usd_per_1000": 0.00018738912990291215
+    },
+    "machine": {
+      "gpu": "Tesla T4",
+      "cpus": 4
+    },
+    "camelbert-mix-v2-no-llm-labels": {
+      "messages_per_second": 570.2904762149255,
+      "gpus": 1,
+      "usd_per_1000": 0.00019483248580366724
+    },
+    "marbertv2-v2": {
+      "messages_per_second": 648.1341584951288,
+      "gpus": 1,
+      "usd_per_1000": 0.00017143227162890877
+    },
+    "camelbert-mix-v1": {
+      "messages_per_second": 519.5453713204296,
+      "gpus": 1,
+      "usd_per_1000": 0.0002138621903775625
+    },
+    "marbertv2-v1": {
+      "messages_per_second": 640.6719277608663,
+      "gpus": 1,
+      "usd_per_1000": 0.00017342903020496294
+    },
+    "camelbert-ready-made": {
+      "messages_per_second": 545.0966493701105,
+      "gpus": 1,
+      "usd_per_1000": 0.00020383745018338705
+    },
+    "tfidf": {
+      "messages_per_second": 7458.130515085929,
+      "gpus": 0,
+      "usd_per_1000": null
+    },
+    "jais-3-7b": {
+      "messages_per_second": 35.27909785801258,
+      "gpus": 2,
+      "usd_per_1000": 0.006298976893247037
+    },
+    "qwen3.8-27b-4bit": {
+      "messages_per_second": 5.515501528028521,
+      "gpus": 2,
+      "usd_per_1000": 0.040290483302912634
+    }
+  },
+  "results": [
+    {
+      "model": "camelbert-mix-v2",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.7679303562594538,
+      "accuracy": 0.8188349514563107,
+      "f1_per_class": {
+        "negative": 0.6581605528973951,
+        "neutral": 0.8727536231884058,
+        "positive": 0.7728768926925609
+      },
+      "confusion_matrix": [
+        [
+          619,
+          176,
+          11
+        ],
+        [
+          412,
+          3011,
+          120
+        ],
+        [
+          44,
+          170,
+          587
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7540640228337978,
+        0.7817693951444951
+      ],
+      "negative_recall": 0.7679900744416873,
+      "negative_precision": 0.575813953488372,
+      "ours_minus_this_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "camelbert-mix-v2-no-llm-labels",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.7678084924453824,
+      "accuracy": 0.8194174757281554,
+      "f1_per_class": {
+        "negative": 0.6591294516676088,
+        "neutral": 0.8723032069970845,
+        "positive": 0.7719928186714542
+      },
+      "confusion_matrix": [
+        [
+          583,
+          198,
+          25
+        ],
+        [
+          351,
+          2992,
+          200
+        ],
+        [
+          29,
+          127,
+          645
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7543490964860287,
+        0.7820195723476224
+      ],
+      "negative_recall": 0.7233250620347395,
+      "negative_precision": 0.6053997923156802,
+      "ours_minus_this_95ci": [
+        -0.009289920903025495,
+        0.009847667885886926
+      ]
+    },
+    {
+      "model": "marbertv2-v2",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.7797153287714473,
+      "accuracy": 0.834368932038835,
+      "f1_per_class": {
+        "negative": 0.6773238602723505,
+        "neutral": 0.8860868319243445,
+        "positive": 0.7757352941176471
+      },
+      "confusion_matrix": [
+        [
+          572,
+          204,
+          30
+        ],
+        [
+          283,
+          3092,
+          168
+        ],
+        [
+          28,
+          140,
+          633
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7674624309277129,
+        0.7921629181752968
+      ],
+      "negative_recall": 0.7096774193548387,
+      "negative_precision": 0.6477916194790487,
+      "ours_minus_this_95ci": [
+        -0.023128211321301884,
+        0.0003176472446626956
+      ]
+    },
+    {
+      "model": "camelbert-mix-v1",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.7894629201602726,
+      "accuracy": 0.8415533980582525,
+      "f1_per_class": {
+        "negative": 0.6818461538461539,
+        "neutral": 0.8889522451888809,
+        "positive": 0.7975903614457831
+      },
+      "confusion_matrix": [
+        [
+          554,
+          233,
+          19
+        ],
+        [
+          247,
+          3118,
+          178
+        ],
+        [
+          18,
+          121,
+          662
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7757261373743864,
+        0.8029116079640962
+      ],
+      "negative_recall": 0.6873449131513648,
+      "negative_precision": 0.6764346764346765,
+      "ours_minus_this_95ci": [
+        -0.03297770510627451,
+        -0.010411582479065817
+      ]
+    },
+    {
+      "model": "marbertv2-v1",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.7933953645882906,
+      "accuracy": 0.8510679611650486,
+      "f1_per_class": {
+        "negative": 0.6903962390866353,
+        "neutral": 0.8978681900515536,
+        "positive": 0.791921664626683
+      },
+      "confusion_matrix": [
+        [
+          514,
+          273,
+          19
+        ],
+        [
+          154,
+          3222,
+          167
+        ],
+        [
+          15,
+          139,
+          647
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7793577240726574,
+        0.8059077867632775
+      ],
+      "negative_recall": 0.6377171215880894,
+      "negative_precision": 0.7525622254758418,
+      "ours_minus_this_95ci": [
+        -0.03756412450836913,
+        -0.012499071857383321
+      ]
+    },
+    {
+      "model": "camelbert-ready-made",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.5272457210313212,
+      "accuracy": 0.5462135922330097,
+      "f1_per_class": {
+        "negative": 0.46132008516678497,
+        "neutral": 0.6047220106626047,
+        "positive": 0.515695067264574
+      },
+      "confusion_matrix": [
+        [
+          650,
+          69,
+          87
+        ],
+        [
+          1188,
+          1588,
+          767
+        ],
+        [
+          174,
+          52,
+          575
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.512146870325076,
+        0.5423276687079093
+      ],
+      "negative_recall": 0.8064516129032258,
+      "negative_precision": 0.3230616302186879,
+      "ours_minus_this_95ci": [
+        0.22517386067953662,
+        0.25762364819981814
+      ]
+    },
+    {
+      "model": "jais-3-7b",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.6588687682968175,
+      "accuracy": 0.6928155339805825,
+      "f1_per_class": {
+        "negative": 0.5828854898718479,
+        "neutral": 0.7543507362784472,
+        "positive": 0.6393700787401575
+      },
+      "confusion_matrix": [
+        [
+          705,
+          81,
+          20
+        ],
+        [
+          814,
+          2254,
+          475
+        ],
+        [
+          94,
+          98,
+          609
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.6448771950262009,
+        0.6736576763596477
+      ],
+      "negative_recall": 0.8746898263027295,
+      "negative_precision": 0.4370737755734656,
+      "ours_minus_this_95ci": [
+        0.09196694141833137,
+        0.12575798610464572
+      ]
+    },
+    {
+      "model": "qwen3.8-27b-4bit",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.6313027378458033,
+      "accuracy": 0.656504854368932,
+      "f1_per_class": {
+        "negative": 0.554018691588785,
+        "neutral": 0.7150857542877144,
+        "positive": 0.6248037676609105
+      },
+      "confusion_matrix": [
+        [
+          741,
+          43,
+          22
+        ],
+        [
+          1009,
+          2043,
+          491
+        ],
+        [
+          119,
+          85,
+          597
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.6168268141946032,
+        0.6462567589268654
+      ],
+      "negative_recall": 0.9193548387096774,
+      "negative_precision": 0.39646869983948635,
+      "ours_minus_this_95ci": [
+        0.11919844356401776,
+        0.15262843768672035
+      ]
+    },
+    {
+      "model": "served",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.7679303562594538,
+      "accuracy": 0.8188349514563107,
+      "f1_per_class": {
+        "negative": 0.6581605528973951,
+        "neutral": 0.8727536231884058,
+        "positive": 0.7728768926925609
+      },
+      "confusion_matrix": [
+        [
+          619,
+          176,
+          11
+        ],
+        [
+          412,
+          3011,
+          120
+        ],
+        [
+          44,
+          170,
+          587
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7540640228337978,
+        0.7817693951444951
+      ],
+      "negative_recall": 0.7679900744416873,
+      "negative_precision": 0.575813953488372,
+      "ours_minus_this_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "tfidf-v1",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.6853618475123547,
+      "accuracy": 0.7862135922330097,
+      "f1_per_class": {
+        "negative": 0.5374570446735395,
+        "neutral": 0.8606257618854124,
+        "positive": 0.6580027359781122
+      },
+      "confusion_matrix": [
+        [
+          391,
+          386,
+          29
+        ],
+        [
+          215,
+          3177,
+          151
+        ],
+        [
+          43,
+          277,
+          481
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.668556125445889,
+        0.7013116819843591
+      ],
+      "negative_recall": 0.4851116625310174,
+      "negative_precision": 0.6024653312788906,
+      "ours_minus_this_95ci": [
+        0.06691497551805192,
+        0.09892524219752481
+      ]
+    },
+    {
+      "model": "tfidf-v2",
+      "dataset": "test",
+      "rule": "most likely",
+      "macro_f1": 0.6629709770729173,
+      "accuracy": 0.7584466019417476,
+      "f1_per_class": {
+        "negative": 0.5182963407318536,
+        "neutral": 0.8412365365785425,
+        "positive": 0.6293800539083558
+      },
+      "confusion_matrix": [
+        [
+          432,
+          334,
+          40
+        ],
+        [
+          360,
+          3007,
+          176
+        ],
+        [
+          69,
+          265,
+          467
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.6466366383135028,
+        0.6777785163845285
+      ],
+      "negative_recall": 0.5359801488833746,
+      "negative_precision": 0.5017421602787456,
+      "ours_minus_this_95ci": [
+        0.0898283774059334,
+        0.12132001883110252
+      ]
+    },
+    {
+      "model": "camelbert-mix-v2",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.4338083820169468,
+      "macro_f1": 0.7636345218473557,
+      "accuracy": 0.8128155339805825,
+      "f1_per_class": {
+        "negative": 0.6532921810699589,
+        "neutral": 0.8676707120924112,
+        "positive": 0.7699406723796968
+      },
+      "confusion_matrix": [
+        [
+          635,
+          160,
+          11
+        ],
+        [
+          455,
+          2967,
+          121
+        ],
+        [
+          48,
+          169,
+          584
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7494113173940893,
+        0.7773697469731922
+      ],
+      "negative_recall": 0.7878411910669976,
+      "negative_precision": 0.5579964850615114,
+      "ours_minus_this_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "camelbert-mix-v2-no-llm-labels",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.3677728678387611,
+      "macro_f1": 0.7560016525102439,
+      "accuracy": 0.8,
+      "f1_per_class": {
+        "negative": 0.6406091370558376,
+        "neutral": 0.853629274145171,
+        "positive": 0.7737665463297232
+      },
+      "confusion_matrix": [
+        [
+          631,
+          154,
+          21
+        ],
+        [
+          500,
+          2846,
+          197
+        ],
+        [
+          33,
+          125,
+          643
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7417477383874352,
+        0.7700492596697591
+      ],
+      "negative_recall": 0.78287841191067,
+      "negative_precision": 0.5420962199312714,
+      "ours_minus_this_95ci": [
+        -0.003098722682237284,
+        0.01779388984472191
+      ]
+    },
+    {
+      "model": "marbertv2-v2",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.3087042903374401,
+      "macro_f1": 0.7747001659015164,
+      "accuracy": 0.8238834951456311,
+      "f1_per_class": {
+        "negative": 0.6731707317073171,
+        "neutral": 0.876299224125311,
+        "positive": 0.7746305418719212
+      },
+      "confusion_matrix": [
+        [
+          621,
+          156,
+          29
+        ],
+        [
+          385,
+          2993,
+          165
+        ],
+        [
+          33,
+          139,
+          629
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.761457644551772,
+        0.7872923364726876
+      ],
+      "negative_recall": 0.7704714640198511,
+      "negative_precision": 0.5976900866217517,
+      "ours_minus_this_95ci": [
+        -0.023141933281759494,
+        0.0006952760772261685
+      ]
+    },
+    {
+      "model": "camelbert-mix-v1",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.28007777339104156,
+      "macro_f1": 0.7858054130396068,
+      "accuracy": 0.8283495145631068,
+      "f1_per_class": {
+        "negative": 0.6820128479657388,
+        "neutral": 0.8756453754241038,
+        "positive": 0.7997580157289776
+      },
+      "confusion_matrix": [
+        [
+          637,
+          153,
+          16
+        ],
+        [
+          400,
+          2968,
+          175
+        ],
+        [
+          25,
+          115,
+          661
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7731839330268946,
+        0.7988481345819434
+      ],
+      "negative_recall": 0.7903225806451613,
+      "negative_precision": 0.5998116760828626,
+      "ours_minus_this_95ci": [
+        -0.03332202108623503,
+        -0.011702528378871343
+      ]
+    },
+    {
+      "model": "marbertv2-v1",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.12764527297152103,
+      "macro_f1": 0.7867004204487383,
+      "accuracy": 0.8297087378640776,
+      "f1_per_class": {
+        "negative": 0.6922672277748554,
+        "neutral": 0.8777105767812362,
+        "positive": 0.7901234567901234
+      },
+      "confusion_matrix": [
+        [
+          658,
+          133,
+          15
+        ],
+        [
+          404,
+          2975,
+          164
+        ],
+        [
+          33,
+          128,
+          640
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7736265856864893,
+        0.7998623760080793
+      ],
+      "negative_recall": 0.8163771712158809,
+      "negative_precision": 0.6009132420091324,
+      "ours_minus_this_95ci": [
+        -0.034401563110209574,
+        -0.010481639042986653
+      ]
+    },
+    {
+      "model": "camelbert-ready-made",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.5932455179602089,
+      "macro_f1": 0.5430895779922261,
+      "accuracy": 0.5702912621359223,
+      "f1_per_class": {
+        "negative": 0.4786986831913246,
+        "neutral": 0.6380864765409383,
+        "positive": 0.5124835742444153
+      },
+      "confusion_matrix": [
+        [
+          618,
+          88,
+          100
+        ],
+        [
+          1012,
+          1734,
+          797
+        ],
+        [
+          146,
+          70,
+          585
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.5284735975954581,
+        0.5581806215027756
+      ],
+      "negative_recall": 0.7667493796526055,
+      "negative_precision": 0.34797297297297297,
+      "ours_minus_this_95ci": [
+        0.20455391167747514,
+        0.23720895449323304
+      ]
+    },
+    {
+      "model": "jais-3-7b",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.689928252169724,
+      "macro_f1": 0.6793452157319076,
+      "accuracy": 0.7198058252427184,
+      "f1_per_class": {
+        "negative": 0.61531279178338,
+        "neutral": 0.7802676124455908,
+        "positive": 0.6424552429667519
+      },
+      "confusion_matrix": [
+        [
+          659,
+          114,
+          33
+        ],
+        [
+          630,
+          2420,
+          493
+        ],
+        [
+          47,
+          126,
+          628
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.6656214510525033,
+        0.6931931528308436
+      ],
+      "negative_recall": 0.8176178660049628,
+      "negative_precision": 0.49326347305389223,
+      "ours_minus_this_95ci": [
+        0.06748050125931733,
+        0.10055017111959816
+      ]
+    },
+    {
+      "model": "qwen3.8-27b-4bit",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.8139327280939838,
+      "macro_f1": 0.6718714657286418,
+      "accuracy": 0.7137864077669903,
+      "f1_per_class": {
+        "negative": 0.6163461538461539,
+        "neutral": 0.7758787487907127,
+        "positive": 0.6233894945490585
+      },
+      "confusion_matrix": [
+        [
+          641,
+          121,
+          44
+        ],
+        [
+          593,
+          2406,
+          544
+        ],
+        [
+          40,
+          132,
+          629
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.6581028094124188,
+        0.6865132972384439
+      ],
+      "negative_recall": 0.7952853598014888,
+      "negative_precision": 0.5031397174254317,
+      "ours_minus_this_95ci": [
+        0.07464929389280757,
+        0.10839213941836176
+      ]
+    },
+    {
+      "model": "served",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.43380852401127706,
+      "macro_f1": 0.7636345218473557,
+      "accuracy": 0.8128155339805825,
+      "f1_per_class": {
+        "negative": 0.6532921810699589,
+        "neutral": 0.8676707120924112,
+        "positive": 0.7699406723796968
+      },
+      "confusion_matrix": [
+        [
+          635,
+          160,
+          11
+        ],
+        [
+          455,
+          2967,
+          121
+        ],
+        [
+          48,
+          169,
+          584
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.7494113173940893,
+        0.7773697469731922
+      ],
+      "negative_recall": 0.7878411910669976,
+      "negative_precision": 0.5579964850615114,
+      "ours_minus_this_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "tfidf-v1",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.11370251949902613,
+      "macro_f1": 0.6630741967144484,
+      "accuracy": 0.7289320388349515,
+      "f1_per_class": {
+        "negative": 0.5310043668122271,
+        "neutral": 0.8152059134107709,
+        "positive": 0.6430123099203475
+      },
+      "confusion_matrix": [
+        [
+          608,
+          181,
+          17
+        ],
+        [
+          722,
+          2702,
+          119
+        ],
+        [
+          154,
+          203,
+          444
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.6481876555905434,
+        0.6775488008808036
+      ],
+      "negative_recall": 0.7543424317617866,
+      "negative_precision": 0.40970350404312667,
+      "ours_minus_this_95ci": [
+        0.08686864791106669,
+        0.11564305763593173
+      ]
+    },
+    {
+      "model": "tfidf-v2",
+      "dataset": "test",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.11980860560268203,
+      "macro_f1": 0.6152845791414676,
+      "accuracy": 0.6761165048543689,
+      "f1_per_class": {
+        "negative": 0.48050413548641197,
+        "neutral": 0.7713481388802002,
+        "positive": 0.5940014630577908
+      },
+      "confusion_matrix": [
+        [
+          610,
+          176,
+          20
+        ],
+        [
+          937,
+          2466,
+          140
+        ],
+        [
+          186,
+          209,
+          406
+        ]
+      ],
+      "n": 5150,
+      "macro_f1_95ci": [
+        0.5999512833635868,
+        0.6302744283293328
+      ],
+      "negative_recall": 0.7568238213399504,
+      "negative_precision": 0.35199076745527985,
+      "ours_minus_this_95ci": [
+        0.13456598380260038,
+        0.1634223554976224
+      ]
+    },
+    {
+      "model": "camelbert-mix-v2",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.8063906383736782,
+      "accuracy": 0.8082191780821918,
+      "f1_per_class": {
+        "negative": 0.8360128617363344,
+        "neutral": 0.6962025316455697,
+        "positive": 0.8869565217391304
+      },
+      "confusion_matrix": [
+        [
+          130,
+          25,
+          4
+        ],
+        [
+          18,
+          55,
+          3
+        ],
+        [
+          4,
+          2,
+          51
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7573566437208187,
+        0.8507369129622125
+      ],
+      "negative_recall": 0.8176100628930818,
+      "negative_precision": 0.8552631578947368,
+      "ours_minus_this_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "camelbert-mix-v2-no-llm-labels",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.7573926822241429,
+      "accuracy": 0.7294520547945206,
+      "f1_per_class": {
+        "negative": 0.7191011235955056,
+        "neutral": 0.63,
+        "positive": 0.9230769230769231
+      },
+      "confusion_matrix": [
+        [
+          96,
+          60,
+          3
+        ],
+        [
+          10,
+          63,
+          3
+        ],
+        [
+          2,
+          1,
+          54
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7102841101640798,
+        0.8014821343659863
+      ],
+      "negative_recall": 0.6037735849056604,
+      "negative_precision": 0.8888888888888888,
+      "ours_minus_this_95ci": [
+        0.010337144361495035,
+        0.0863122954909704
+      ]
+    },
+    {
+      "model": "marbertv2-v2",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.8042179893908062,
+      "accuracy": 0.797945205479452,
+      "f1_per_class": {
+        "negative": 0.8205128205128205,
+        "neutral": 0.6540880503144654,
+        "positive": 0.9380530973451328
+      },
+      "confusion_matrix": [
+        [
+          128,
+          30,
+          1
+        ],
+        [
+          22,
+          52,
+          2
+        ],
+        [
+          3,
+          1,
+          53
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7582511672747568,
+        0.8420012199291533
+      ],
+      "negative_recall": 0.8050314465408805,
+      "negative_precision": 0.8366013071895425,
+      "ours_minus_this_95ci": [
+        -0.0362712002903656,
+        0.04387811196809723
+      ]
+    },
+    {
+      "model": "camelbert-mix-v1",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.5395460575105234,
+      "accuracy": 0.4931506849315068,
+      "f1_per_class": {
+        "negative": 0.2978723404255319,
+        "neutral": 0.5017182130584192,
+        "positive": 0.819047619047619
+      },
+      "confusion_matrix": [
+        [
+          28,
+          128,
+          3
+        ],
+        [
+          1,
+          73,
+          2
+        ],
+        [
+          0,
+          14,
+          43
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.4865840467080147,
+        0.5894695877844865
+      ],
+      "negative_recall": 0.1761006289308176,
+      "negative_precision": 0.9655172413793104,
+      "ours_minus_this_95ci": [
+        0.21288965554860118,
+        0.3235881933595372
+      ]
+    },
+    {
+      "model": "marbertv2-v1",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.5209378259709386,
+      "accuracy": 0.4726027397260274,
+      "f1_per_class": {
+        "negative": 0.25274725274725274,
+        "neutral": 0.4900662251655629,
+        "positive": 0.82
+      },
+      "confusion_matrix": [
+        [
+          23,
+          136,
+          0
+        ],
+        [
+          0,
+          74,
+          2
+        ],
+        [
+          0,
+          16,
+          41
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.4700593537810192,
+        0.5693724466969933
+      ],
+      "negative_recall": 0.14465408805031446,
+      "negative_precision": 1.0,
+      "ours_minus_this_95ci": [
+        0.23097128091693928,
+        0.34023044253139634
+      ]
+    },
+    {
+      "model": "camelbert-ready-made",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.6861191408582359,
+      "accuracy": 0.6506849315068494,
+      "f1_per_class": {
+        "negative": 0.6083333333333333,
+        "neutral": 0.5739910313901345,
+        "positive": 0.8760330578512396
+      },
+      "confusion_matrix": [
+        [
+          73,
+          81,
+          5
+        ],
+        [
+          6,
+          64,
+          6
+        ],
+        [
+          2,
+          2,
+          53
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.6330036060139893,
+        0.7317550048734501
+      ],
+      "negative_recall": 0.4591194968553459,
+      "negative_precision": 0.9012345679012346,
+      "ours_minus_this_95ci": [
+        0.07322894848160287,
+        0.1750906587510395
+      ]
+    },
+    {
+      "model": "jais-3-7b",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.8358907150544287,
+      "accuracy": 0.8321917808219178,
+      "f1_per_class": {
+        "negative": 0.8562091503267973,
+        "neutral": 0.7228915662650602,
+        "positive": 0.9285714285714286
+      },
+      "confusion_matrix": [
+        [
+          131,
+          27,
+          1
+        ],
+        [
+          14,
+          60,
+          2
+        ],
+        [
+          2,
+          3,
+          52
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7900938764002248,
+        0.87359550812859
+      ],
+      "negative_recall": 0.8238993710691824,
+      "negative_precision": 0.891156462585034,
+      "ours_minus_this_95ci": [
+        -0.0721173482430325,
+        0.016162806611631074
+      ]
+    },
+    {
+      "model": "qwen3.8-27b-4bit",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.8631924522585471,
+      "accuracy": 0.863013698630137,
+      "f1_per_class": {
+        "negative": 0.8854489164086687,
+        "neutral": 0.75,
+        "positive": 0.9541284403669725
+      },
+      "confusion_matrix": [
+        [
+          143,
+          16,
+          0
+        ],
+        [
+          19,
+          57,
+          0
+        ],
+        [
+          2,
+          3,
+          52
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.8242576656285997,
+        0.9006431971704011
+      ],
+      "negative_recall": 0.89937106918239,
+      "negative_precision": 0.8719512195121951,
+      "ours_minus_this_95ci": [
+        -0.10234507870561234,
+        -0.010833428024258338
+      ]
+    },
+    {
+      "model": "served",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.8063906383736782,
+      "accuracy": 0.8082191780821918,
+      "f1_per_class": {
+        "negative": 0.8360128617363344,
+        "neutral": 0.6962025316455697,
+        "positive": 0.8869565217391304
+      },
+      "confusion_matrix": [
+        [
+          130,
+          25,
+          4
+        ],
+        [
+          18,
+          55,
+          3
+        ],
+        [
+          4,
+          2,
+          51
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7573566437208187,
+        0.8507369129622125
+      ],
+      "negative_recall": 0.8176100628930818,
+      "negative_precision": 0.8552631578947368,
+      "ours_minus_this_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "tfidf-v1",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.4669922548112677,
+      "accuracy": 0.4315068493150685,
+      "f1_per_class": {
+        "negative": 0.22826086956521738,
+        "neutral": 0.47058823529411764,
+        "positive": 0.7021276595744681
+      },
+      "confusion_matrix": [
+        [
+          21,
+          137,
+          1
+        ],
+        [
+          1,
+          72,
+          3
+        ],
+        [
+          3,
+          21,
+          33
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.406415152273938,
+        0.5194062574296328
+      ],
+      "negative_recall": 0.1320754716981132,
+      "negative_precision": 0.84,
+      "ours_minus_this_95ci": [
+        0.2821844103817191,
+        0.40252807908102034
+      ]
+    },
+    {
+      "model": "tfidf-v2",
+      "dataset": "customers",
+      "rule": "most likely",
+      "macro_f1": 0.7249955459667857,
+      "accuracy": 0.7226027397260274,
+      "f1_per_class": {
+        "negative": 0.7635135135135135,
+        "neutral": 0.6077348066298343,
+        "positive": 0.8037383177570093
+      },
+      "confusion_matrix": [
+        [
+          113,
+          43,
+          3
+        ],
+        [
+          17,
+          55,
+          4
+        ],
+        [
+          7,
+          7,
+          43
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.6678384119394225,
+        0.7744758034550545
+      ],
+      "negative_recall": 0.710691823899371,
+      "negative_precision": 0.8248175182481752,
+      "ours_minus_this_95ci": [
+        0.03554462340430142,
+        0.13296765615681297
+      ]
+    },
+    {
+      "model": "camelbert-mix-v2",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.6242676860295632,
+      "macro_f1": 0.7912303007265847,
+      "accuracy": 0.7842465753424658,
+      "f1_per_class": {
+        "negative": 0.8027210884353742,
+        "neutral": 0.6820809248554913,
+        "positive": 0.8888888888888888
+      },
+      "confusion_matrix": [
+        [
+          118,
+          36,
+          5
+        ],
+        [
+          14,
+          59,
+          3
+        ],
+        [
+          3,
+          2,
+          52
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7405481766579003,
+        0.8315555321980506
+      ],
+      "negative_recall": 0.7421383647798742,
+      "negative_precision": 0.8740740740740741,
+      "ours_minus_this_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "camelbert-mix-v2-no-llm-labels",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.1293845039745125,
+      "macro_f1": 0.8006953002921721,
+      "accuracy": 0.7945205479452054,
+      "f1_per_class": {
+        "negative": 0.8152866242038217,
+        "neutral": 0.6582278481012658,
+        "positive": 0.9285714285714286
+      },
+      "confusion_matrix": [
+        [
+          128,
+          29,
+          2
+        ],
+        [
+          23,
+          52,
+          1
+        ],
+        [
+          4,
+          1,
+          52
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7550478362085756,
+        0.8412694311517217
+      ],
+      "negative_recall": 0.8050314465408805,
+      "negative_precision": 0.8258064516129032,
+      "ours_minus_this_95ci": [
+        -0.04640762123639144,
+        0.03000790957991794
+      ]
+    },
+    {
+      "model": "marbertv2-v2",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.5680908604824081,
+      "macro_f1": 0.8046061512843773,
+      "accuracy": 0.7945205479452054,
+      "f1_per_class": {
+        "negative": 0.8131147540983606,
+        "neutral": 0.6626506024096386,
+        "positive": 0.9380530973451328
+      },
+      "confusion_matrix": [
+        [
+          124,
+          34,
+          1
+        ],
+        [
+          19,
+          55,
+          2
+        ],
+        [
+          3,
+          1,
+          53
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.756783849517192,
+        0.8451892110064171
+      ],
+      "negative_recall": 0.779874213836478,
+      "negative_precision": 0.8493150684931506,
+      "ours_minus_this_95ci": [
+        -0.054675038622421575,
+        0.026678330200039544
+      ]
+    },
+    {
+      "model": "camelbert-mix-v1",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.013181096502313562,
+      "macro_f1": 0.7383621283714703,
+      "accuracy": 0.7294520547945206,
+      "f1_per_class": {
+        "negative": 0.7544483985765125,
+        "neutral": 0.6567164179104478,
+        "positive": 0.803921568627451
+      },
+      "confusion_matrix": [
+        [
+          106,
+          51,
+          2
+        ],
+        [
+          8,
+          66,
+          2
+        ],
+        [
+          8,
+          8,
+          41
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.682550077233902,
+        0.7879443839230929
+      ],
+      "negative_recall": 0.6666666666666666,
+      "negative_precision": 0.8688524590163934,
+      "ours_minus_this_95ci": [
+        0.0044334488703963925,
+        0.10206363082465811
+      ]
+    },
+    {
+      "model": "marbertv2-v1",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.0020963665564602595,
+      "macro_f1": 0.5622870817243452,
+      "accuracy": 0.6472602739726028,
+      "f1_per_class": {
+        "negative": 0.7079646017699115,
+        "neutral": 0.655367231638418,
+        "positive": 0.3235294117647059
+      },
+      "confusion_matrix": [
+        [
+          120,
+          39,
+          0
+        ],
+        [
+          18,
+          58,
+          0
+        ],
+        [
+          42,
+          4,
+          11
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.49632015852910333,
+        0.6242199311214032
+      ],
+      "negative_recall": 0.7547169811320755,
+      "negative_precision": 0.6666666666666666,
+      "ours_minus_this_95ci": [
+        0.16123754222766717,
+        0.29907062276595464
+      ]
+    },
+    {
+      "model": "camelbert-ready-made",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.06723873936168442,
+      "macro_f1": 0.7540538711565575,
+      "accuracy": 0.75,
+      "f1_per_class": {
+        "negative": 0.7817589576547231,
+        "neutral": 0.5838509316770186,
+        "positive": 0.896551724137931
+      },
+      "confusion_matrix": [
+        [
+          120,
+          36,
+          3
+        ],
+        [
+          25,
+          47,
+          4
+        ],
+        [
+          3,
+          2,
+          52
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7021304432484141,
+        0.7977066866766294
+      ],
+      "negative_recall": 0.7547169811320755,
+      "negative_precision": 0.8108108108108109,
+      "ours_minus_this_95ci": [
+        -0.011636390941142272,
+        0.09092149296526943
+      ]
+    },
+    {
+      "model": "jais-3-7b",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.7086929517071447,
+      "macro_f1": 0.844024219024219,
+      "accuracy": 0.839041095890411,
+      "f1_per_class": {
+        "negative": 0.8648648648648649,
+        "neutral": 0.7386363636363636,
+        "positive": 0.9285714285714286
+      },
+      "confusion_matrix": [
+        [
+          128,
+          30,
+          1
+        ],
+        [
+          9,
+          65,
+          2
+        ],
+        [
+          0,
+          5,
+          52
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7987397822194805,
+        0.882498487261125
+      ],
+      "negative_recall": 0.8050314465408805,
+      "negative_precision": 0.9343065693430657,
+      "ours_minus_this_95ci": [
+        -0.09750115279303484,
+        -0.005648772881719555
+      ]
+    },
+    {
+      "model": "qwen3.8-27b-4bit",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.9868319148015813,
+      "macro_f1": 0.8395526459356247,
+      "accuracy": 0.8253424657534246,
+      "f1_per_class": {
+        "negative": 0.8391608391608392,
+        "neutral": 0.7340425531914894,
+        "positive": 0.9454545454545454
+      },
+      "confusion_matrix": [
+        [
+          120,
+          38,
+          1
+        ],
+        [
+          7,
+          69,
+          0
+        ],
+        [
+          0,
+          5,
+          52
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.798624106543053,
+        0.8810062765761217
+      ],
+      "negative_recall": 0.7547169811320755,
+      "negative_precision": 0.9448818897637795,
+      "ours_minus_this_95ci": [
+        -0.09849263565738156,
+        0.00016006791767871645
+      ]
+    },
+    {
+      "model": "served",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.6242676046574538,
+      "macro_f1": 0.7912303007265847,
+      "accuracy": 0.7842465753424658,
+      "f1_per_class": {
+        "negative": 0.8027210884353742,
+        "neutral": 0.6820809248554913,
+        "positive": 0.8888888888888888
+      },
+      "confusion_matrix": [
+        [
+          118,
+          36,
+          5
+        ],
+        [
+          14,
+          59,
+          3
+        ],
+        [
+          3,
+          2,
+          52
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.7405481766579003,
+        0.8315555321980506
+      ],
+      "negative_recall": 0.7421383647798742,
+      "negative_precision": 0.8740740740740741,
+      "ours_minus_this_95ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "model": "tfidf-v1",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.008129969589198982,
+      "macro_f1": 0.5713651601740245,
+      "accuracy": 0.6404109589041096,
+      "f1_per_class": {
+        "negative": 0.7202216066481995,
+        "neutral": 0.5405405405405406,
+        "positive": 0.4533333333333333
+      },
+      "confusion_matrix": [
+        [
+          130,
+          29,
+          0
+        ],
+        [
+          35,
+          40,
+          1
+        ],
+        [
+          37,
+          3,
+          17
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.49941847048316207,
+        0.6335484538960963
+      ],
+      "negative_recall": 0.8176100628930818,
+      "negative_precision": 0.6435643564356436,
+      "ours_minus_this_95ci": [
+        0.1537794222321196,
+        0.2933691045435619
+      ]
+    },
+    {
+      "model": "tfidf-v2",
+      "dataset": "customers",
+      "rule": "80% of complaints",
+      "negative_threshold": 0.309214621668768,
+      "macro_f1": 0.7417426896082734,
+      "accuracy": 0.75,
+      "f1_per_class": {
+        "negative": 0.7987220447284346,
+        "neutral": 0.6265060240963856,
+        "positive": 0.8
+      },
+      "confusion_matrix": [
+        [
+          125,
+          32,
+          2
+        ],
+        [
+          20,
+          52,
+          4
+        ],
+        [
+          9,
+          6,
+          42
+        ]
+      ],
+      "n": 292,
+      "macro_f1_95ci": [
+        0.684434706001941,
+        0.7902420469772515
+      ],
+      "negative_recall": 0.7861635220125787,
+      "negative_precision": 0.8116883116883117,
+      "ours_minus_this_95ci": [
+        0.006476970263912334,
+        0.10223504070354603
+      ]
+    }
+  ]
+}

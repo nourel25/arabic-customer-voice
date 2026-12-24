@@ -1,0 +1,34 @@
+{
+  "version": "asad-601e9682750f",
+  "source": "https://raw.githubusercontent.com/asalhi/KAUST_Sen_Ana/94363e2b6f3e93d8695e689e7df3581274b307c0/",
+  "source_sha256": {
+    "train_files/train_all.csv": "9e67bd50c1b1c564cc39641bee3584cf0a7ca741a7062e64777329a93c1eb123",
+    "test_files/test1_with_text.csv": "c13c3ede2df6c6c70352e88811238701caa491829aaf3b04310256a6dc0045d6"
+  },
+  "rows": 51352,
+  "cleaning": {
+    "input_rows": 55000,
+    "dropped_no_words": 2,
+    "dropped_in_official_test": 1440,
+    "dropped_conflicting_labels": 444,
+    "dropped_duplicate": 932,
+    "dropped_near_evaluation": 830
+  },
+  "labels_per_split": {
+    "test": {
+      "negative": 806,
+      "neutral": 3543,
+      "positive": 801
+    },
+    "train": {
+      "negative": 6913,
+      "neutral": 27615,
+      "positive": 6465
+    },
+    "validation": {
+      "negative": 833,
+      "neutral": 3548,
+      "positive": 828
+    }
+  }
+}

@@ -1,0 +1,37 @@
+# Two alerts, one for the service and one for the model. Each one asks for an action.
+groups:
+  - name: arabic-customer-voice
+    rules:
+      - alert: ApiFailing
+        # Down, or more than 5% of the answers are server errors.
+        expr: >
+          up{job="api"} == 0
+          or
+          sum(rate(acv_requests_total{status=~"5.."}[2m]))
+          / sum(rate(acv_requests_total[2m])) > 0.05
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: The API is down or returns server errors
+          action: Read `docker compose logs api`. If a new model was deployed, roll it back.
+
+      - alert: MessagesChanged
+        # Two signs that the messages no longer look like the training data:
+        # 1. The model is unsure (below 0.6) about more than 25% of them. 12% is normal, and
+        #    about half of those are wrong.
+        # 2. More than 10% are cut into over 2 pieces per word. 1% is normal. This one is
+        #    needed because the model is sure, and wrong, about Arabic in Latin letters.
+        expr: >
+          (
+            sum(rate(acv_confidence_bucket{le="0.6"}[5m]))
+            / sum(rate(acv_confidence_count[5m])) > 0.25
+            or
+            1 - sum(rate(acv_pieces_per_word_bucket{le="2.0"}[5m]))
+            / sum(rate(acv_pieces_per_word_count[5m])) > 0.10
+          )
+          and sum(increase(acv_confidence_count[5m])) > 100
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: The messages no longer look like the ones the model learned from
+          action: Run the drift report, then label the messages in the review file.

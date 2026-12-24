@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: arabic-customer-voice
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

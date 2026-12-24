@@ -1,0 +1,38 @@
+{
+  "model": "camelbert",
+  "split": "validation",
+  "data_version": "asad-601e9682750f",
+  "params": {
+    "model": "CAMeL-Lab/bert-base-arabic-camelbert-da-sentiment",
+    "revision": "53c6f0f9f64dc756eb7fbc7aeb6cc2078edf7775"
+  },
+  "macro_f1": 0.5361160143296081,
+  "accuracy": 0.5538491073142637,
+  "f1_per_class": {
+    "negative": 0.4779917469050894,
+    "neutral": 0.6097838452787259,
+    "positive": 0.5205724508050089
+  },
+  "confusion_matrix": [
+    [
+      695,
+      70,
+      68
+    ],
+    [
+      1182,
+      1608,
+      758
+    ],
+    [
+      198,
+      48,
+      582
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.5220477751180435,
+    0.5499147212648382
+  ]
+}

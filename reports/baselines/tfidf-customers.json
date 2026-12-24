@@ -1,0 +1,39 @@
+{
+  "model": "tfidf-customers",
+  "split": "validation",
+  "data_version": "asad-601e9682750f",
+  "params": {
+    "C": 10.0,
+    "class_weight": null,
+    "trained_on": "ASAD, customer messages and LLM-labelled tweets"
+  },
+  "macro_f1": 0.6637960825376775,
+  "accuracy": 0.7540794778268382,
+  "f1_per_class": {
+    "negative": 0.5308713214079631,
+    "neutral": 0.8364859184531316,
+    "positive": 0.624031007751938
+  },
+  "confusion_matrix": [
+    [
+      460,
+      329,
+      44
+    ],
+    [
+      370,
+      2985,
+      193
+    ],
+    [
+      70,
+      275,
+      483
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.6479608188945404,
+    0.679337249118624
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+  "split": "validation",
+  "data_version": "labelled-82b68a377cf1",
+  "params": {
+    "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "revision": "9be352797bdf28a9ae21e2ae582aaaca7abdb22d",
+    "learning_rate": 2e-05,
+    "epochs": 4,
+    "batch_size": 32,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "seed": 0
+  },
+  "macro_f1": 0.7810900968823815,
+  "accuracy": 0.8247264350163179,
+  "f1_per_class": {
+    "negative": 0.6579378068739771,
+    "neutral": 0.8725834797891037,
+    "positive": 0.8127490039840638
+  },
+  "confusion_matrix": [
+    [
+      603,
+      210,
+      20
+    ],
+    [
+      374,
+      2979,
+      195
+    ],
+    [
+      23,
+      91,
+      714
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.7681599640852756,
+    0.7934770019060983
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5456746391115105,
+      "macro_f1": 0.7810900968823815,
+      "f1_per_class": {
+        "negative": 0.6579378068739771,
+        "neutral": 0.8725834797891037,
+        "positive": 0.8127490039840638
+      },
+      "seconds": 193.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.34292467097037443,
+      "macro_f1": 0.7790747608021257,
+      "f1_per_class": {
+        "negative": 0.6631016042780749,
+        "neutral": 0.8736504231105924,
+        "positive": 0.8004722550177096
+      },
+      "seconds": 192.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2079250768129966,
+      "macro_f1": 0.7705257299627245,
+      "f1_per_class": {
+        "negative": 0.6572327044025157,
+        "neutral": 0.8656936458794043,
+        "positive": 0.7886508396062536
+      },
+      "seconds": 192.7
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.11869287407483134,
+      "macro_f1": 0.7746404405776605,
+      "f1_per_class": {
+        "negative": 0.6632124352331606,
+        "neutral": 0.8769407705577918,
+        "positive": 0.783768115942029
+      },
+      "seconds": 192.9
+    }
+  ],
+  "device": "Tesla T4"
+}

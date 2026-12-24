@@ -1,0 +1,91 @@
+{
+  "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+  "split": "validation",
+  "data_version": "labelled-82b68a377cf1",
+  "params": {
+    "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+    "revision": "9be352797bdf28a9ae21e2ae582aaaca7abdb22d",
+    "learning_rate": 2e-05,
+    "epochs": 4,
+    "batch_size": 32,
+    "warmup_fraction": 0.1,
+    "weight_decay": 0.01,
+    "seed": 1
+  },
+  "macro_f1": 0.7835897955595352,
+  "accuracy": 0.8337492800921482,
+  "f1_per_class": {
+    "negative": 0.6759744037230948,
+    "neutral": 0.8829345178392319,
+    "positive": 0.791860465116279
+  },
+  "confusion_matrix": [
+    [
+      581,
+      237,
+      15
+    ],
+    [
+      271,
+      3081,
+      196
+    ],
+    [
+      34,
+      113,
+      681
+    ]
+  ],
+  "n": 5209,
+  "macro_f1_95ci": [
+    0.7701119255362072,
+    0.7964558615627501
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5451681507785343,
+      "macro_f1": 0.7584891891574513,
+      "f1_per_class": {
+        "negative": 0.634453781512605,
+        "neutral": 0.8534936138241923,
+        "positive": 0.7875201721355568
+      },
+      "seconds": 192.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3424088425701035,
+      "macro_f1": 0.7835897955595352,
+      "f1_per_class": {
+        "negative": 0.6759744037230948,
+        "neutral": 0.8829345178392319,
+        "positive": 0.791860465116279
+      },
+      "seconds": 192.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.20656411192779425,
+      "macro_f1": 0.775805316404404,
+      "f1_per_class": {
+        "negative": 0.6575178997613366,
+        "neutral": 0.8826768318509106,
+        "positive": 0.7872212176009644
+      },
+      "seconds": 192.8
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1160826521108458,
+      "macro_f1": 0.7669239338823557,
+      "f1_per_class": {
+        "negative": 0.6599099099099099,
+        "neutral": 0.8713644913905368,
+        "positive": 0.7694974003466204
+      },
+      "seconds": 193.1
+    }
+  ],
+  "device": "Tesla T4"
+}
