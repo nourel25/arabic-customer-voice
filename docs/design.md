@@ -1,7 +1,7 @@
 # Arabic Customer Voice: design
 
-Approved on 2026-12-23. This file records the decisions; each step gets its own
-plain-language walkthrough in `docs/explain/`.
+Approved on 2026-12-23. This file records the decisions. The results are in
+[evaluation.md](evaluation.md), and running the system is in [operations.md](operations.md).
 
 ## What this is
 
